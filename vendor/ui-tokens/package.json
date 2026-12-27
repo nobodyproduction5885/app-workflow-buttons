@@ -1,0 +1,22 @@
+{
+  "name": "@nobodyworld/ui-tokens",
+  "version": "0.1.0",
+  "description": "Framework-neutral semantic design tokens for Nobodyworld applications.",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tokens.json": "./dist/tokens.json"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE"
+}

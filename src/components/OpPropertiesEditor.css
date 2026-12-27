@@ -1,0 +1,59 @@
+.op-props {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.op-props__section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.op-props__label {
+  font-weight: 600;
+}
+
+.op-props__input,
+.op-props__select {
+  width: 100%;
+  padding: 0.35rem 0.5rem;
+  border: 1px solid var(--border-color, #ccc);
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+.op-props__error-list {
+  margin: 0;
+  padding-left: 1rem;
+  color: #b3261e;
+  font-size: 0.85rem;
+}
+
+.op-props__hint {
+  color: #555;
+  font-size: 0.85rem;
+}
+
+.op-props__label-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.op-props__remove {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #d0d7de;
+  background: #fff5f5;
+  color: #b42318;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.op-props__add-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.5rem;
+  align-items: center;
+}

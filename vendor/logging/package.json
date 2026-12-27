@@ -1,0 +1,21 @@
+{
+  "name": "@nobodyworld/logging",
+  "version": "0.1.0",
+  "description": "Structured, redaction-aware logging with console, memory, and test sinks.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "@nobodyworld/contracts": "file:../contracts"
+  },
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE"
+}

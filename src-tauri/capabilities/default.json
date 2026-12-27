@@ -1,0 +1,20 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "main-core-db",
+  "description": "Allow the main Workflow Buttons window to resolve its app data path, create the app-specific data directory, and use the application-owned SQLite database.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "fs:default",
+    {
+      "identifier": "fs:allow-exists",
+      "allow": ["$APPDATA/nobodyworld"]
+    },
+    {
+      "identifier": "fs:allow-mkdir",
+      "allow": ["$APPDATA/nobodyworld"]
+    },
+    "sql:default",
+    "sql:allow-execute"
+  ]
+}

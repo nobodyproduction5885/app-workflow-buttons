@@ -1,0 +1,186 @@
+{
+  "name": "@nobodyworld/ui-icons",
+  "version": "0.1.0",
+  "description": "Accessible, tree-shakeable SVG icon components for Nobodyworld React applications.",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./create-icon": {
+      "types": "./dist/createIcon.d.ts",
+      "import": "./dist/createIcon.js"
+    },
+    "./AddIcon": {
+      "types": "./dist/icons/AddIcon.d.ts",
+      "import": "./dist/icons/AddIcon.js"
+    },
+    "./EditIcon": {
+      "types": "./dist/icons/EditIcon.d.ts",
+      "import": "./dist/icons/EditIcon.js"
+    },
+    "./DeleteIcon": {
+      "types": "./dist/icons/DeleteIcon.d.ts",
+      "import": "./dist/icons/DeleteIcon.js"
+    },
+    "./CloseIcon": {
+      "types": "./dist/icons/CloseIcon.d.ts",
+      "import": "./dist/icons/CloseIcon.js"
+    },
+    "./MenuIcon": {
+      "types": "./dist/icons/MenuIcon.d.ts",
+      "import": "./dist/icons/MenuIcon.js"
+    },
+    "./SettingsIcon": {
+      "types": "./dist/icons/SettingsIcon.d.ts",
+      "import": "./dist/icons/SettingsIcon.js"
+    },
+    "./SearchIcon": {
+      "types": "./dist/icons/SearchIcon.d.ts",
+      "import": "./dist/icons/SearchIcon.js"
+    },
+    "./FilterIcon": {
+      "types": "./dist/icons/FilterIcon.d.ts",
+      "import": "./dist/icons/FilterIcon.js"
+    },
+    "./CopyIcon": {
+      "types": "./dist/icons/CopyIcon.d.ts",
+      "import": "./dist/icons/CopyIcon.js"
+    },
+    "./ClipboardIcon": {
+      "types": "./dist/icons/ClipboardIcon.d.ts",
+      "import": "./dist/icons/ClipboardIcon.js"
+    },
+    "./ImportIcon": {
+      "types": "./dist/icons/ImportIcon.d.ts",
+      "import": "./dist/icons/ImportIcon.js"
+    },
+    "./ExportIcon": {
+      "types": "./dist/icons/ExportIcon.d.ts",
+      "import": "./dist/icons/ExportIcon.js"
+    },
+    "./SaveIcon": {
+      "types": "./dist/icons/SaveIcon.d.ts",
+      "import": "./dist/icons/SaveIcon.js"
+    },
+    "./RefreshIcon": {
+      "types": "./dist/icons/RefreshIcon.d.ts",
+      "import": "./dist/icons/RefreshIcon.js"
+    },
+    "./ChevronDownIcon": {
+      "types": "./dist/icons/ChevronDownIcon.d.ts",
+      "import": "./dist/icons/ChevronDownIcon.js"
+    },
+    "./ChevronRightIcon": {
+      "types": "./dist/icons/ChevronRightIcon.d.ts",
+      "import": "./dist/icons/ChevronRightIcon.js"
+    },
+    "./ExpandIcon": {
+      "types": "./dist/icons/ExpandIcon.d.ts",
+      "import": "./dist/icons/ExpandIcon.js"
+    },
+    "./CollapseIcon": {
+      "types": "./dist/icons/CollapseIcon.d.ts",
+      "import": "./dist/icons/CollapseIcon.js"
+    },
+    "./DragIcon": {
+      "types": "./dist/icons/DragIcon.d.ts",
+      "import": "./dist/icons/DragIcon.js"
+    },
+    "./UndoIcon": {
+      "types": "./dist/icons/UndoIcon.d.ts",
+      "import": "./dist/icons/UndoIcon.js"
+    },
+    "./RedoIcon": {
+      "types": "./dist/icons/RedoIcon.d.ts",
+      "import": "./dist/icons/RedoIcon.js"
+    },
+    "./PlayIcon": {
+      "types": "./dist/icons/PlayIcon.d.ts",
+      "import": "./dist/icons/PlayIcon.js"
+    },
+    "./PauseIcon": {
+      "types": "./dist/icons/PauseIcon.d.ts",
+      "import": "./dist/icons/PauseIcon.js"
+    },
+    "./StopIcon": {
+      "types": "./dist/icons/StopIcon.d.ts",
+      "import": "./dist/icons/StopIcon.js"
+    },
+    "./SuccessIcon": {
+      "types": "./dist/icons/SuccessIcon.d.ts",
+      "import": "./dist/icons/SuccessIcon.js"
+    },
+    "./WarningIcon": {
+      "types": "./dist/icons/WarningIcon.d.ts",
+      "import": "./dist/icons/WarningIcon.js"
+    },
+    "./ErrorIcon": {
+      "types": "./dist/icons/ErrorIcon.d.ts",
+      "import": "./dist/icons/ErrorIcon.js"
+    },
+    "./InfoIcon": {
+      "types": "./dist/icons/InfoIcon.d.ts",
+      "import": "./dist/icons/InfoIcon.js"
+    },
+    "./FileIcon": {
+      "types": "./dist/icons/FileIcon.d.ts",
+      "import": "./dist/icons/FileIcon.js"
+    },
+    "./FolderIcon": {
+      "types": "./dist/icons/FolderIcon.d.ts",
+      "import": "./dist/icons/FolderIcon.js"
+    },
+    "./ListIcon": {
+      "types": "./dist/icons/ListIcon.d.ts",
+      "import": "./dist/icons/ListIcon.js"
+    },
+    "./GridIcon": {
+      "types": "./dist/icons/GridIcon.d.ts",
+      "import": "./dist/icons/GridIcon.js"
+    },
+    "./TableIcon": {
+      "types": "./dist/icons/TableIcon.d.ts",
+      "import": "./dist/icons/TableIcon.js"
+    },
+    "./GraphIcon": {
+      "types": "./dist/icons/GraphIcon.d.ts",
+      "import": "./dist/icons/GraphIcon.js"
+    },
+    "./EyeIcon": {
+      "types": "./dist/icons/EyeIcon.d.ts",
+      "import": "./dist/icons/EyeIcon.js"
+    },
+    "./EyeOffIcon": {
+      "types": "./dist/icons/EyeOffIcon.d.ts",
+      "import": "./dist/icons/EyeOffIcon.js"
+    },
+    "./HistoryIcon": {
+      "types": "./dist/icons/HistoryIcon.d.ts",
+      "import": "./dist/icons/HistoryIcon.js"
+    },
+    "./MoreIcon": {
+      "types": "./dist/icons/MoreIcon.d.ts",
+      "import": "./dist/icons/MoreIcon.js"
+    },
+    "./HomeIcon": {
+      "types": "./dist/icons/HomeIcon.d.ts",
+      "import": "./dist/icons/HomeIcon.js"
+    },
+    "./PanelLeftIcon": {
+      "types": "./dist/icons/PanelLeftIcon.d.ts",
+      "import": "./dist/icons/PanelLeftIcon.js"
+    },
+    "./PanelRightIcon": {
+      "types": "./dist/icons/PanelRightIcon.d.ts",
+      "import": "./dist/icons/PanelRightIcon.js"
+    }
+  },
+  "peerDependencies": {
+    "react": ">=18 <20"
+  },
+  "private": true,
+  "license": "SEE LICENSE IN LICENSE"
+}

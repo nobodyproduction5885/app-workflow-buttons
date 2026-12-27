@@ -1,0 +1,20 @@
+{
+  "appId": "workflow-buttons",
+  "widgets": [
+    {
+      "id": "workflow-buttons:grid",
+      "displayName": "Button Grid",
+      "description": "Grid of workflow buttons."
+    },
+    {
+      "id": "workflow-buttons:palette",
+      "displayName": "Button Palette",
+      "description": "Palette-style workflow launchers."
+    },
+    {
+      "id": "workflow-buttons:recent",
+      "displayName": "Recent Executions",
+      "description": "Recently executed workflows."
+    }
+  ]
+}

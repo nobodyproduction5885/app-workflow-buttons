@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "windows-smoke-v1",
+  "collectionId": "wb-acceptance-windows-smoke-v1",
+  "collectionName": "[Acceptance] Windows Smoke v1",
+  "records": [
+    {
+      "file": "notepad.json",
+      "workflowId": "wb-acceptance-notepad-v1",
+      "buttonId": "wb-acceptance-notepad-button-v1",
+      "expectedRevisionHash": "wb1:48db7a8444637234119ee56d064b12d8691fd50ee02c6b445bef81286ae1c050",
+      "expectedCapabilities": [
+        "keyboard.input",
+        "clipboard.read",
+        "clipboard.write",
+        "window.inspect",
+        "window.control",
+        "process.launch"
+      ]
+    },
+    {
+      "file": "image-success.json",
+      "workflowId": "wb-acceptance-image-success-v1",
+      "buttonId": "wb-acceptance-image-success-button-v1",
+      "expectedRevisionHash": "wb1:0734f97071e4466dca8e279330582c9b33c0c402978166465c29137abd661085",
+      "expectedCapabilities": [
+        "image.match",
+        "process.execute",
+        "file.read"
+      ]
+    },
+    {
+      "file": "image-not-found.json",
+      "workflowId": "wb-acceptance-image-not-found-v1",
+      "buttonId": "wb-acceptance-image-not-found-button-v1",
+      "expectedRevisionHash": "wb1:af95749f6704ecf578db3072e419b76ddcdb6d1b4a36e2d76bb7c80516a6b085",
+      "expectedCapabilities": [
+        "image.match",
+        "process.execute",
+        "file.read"
+      ]
+    },
+    {
+      "file": "notepad-control.json",
+      "workflowId": "wb-acceptance-notepad-control-v1",
+      "buttonId": "wb-acceptance-notepad-control-button-v1",
+      "expectedRevisionHash": "wb1:c07a840c6d2529c794f4ad6871356f1d94b505bae383baf66dff6be9e1b739ee",
+      "expectedCapabilities": [
+        "window.inspect",
+        "window.control",
+        "process.launch"
+      ]
+    }
+  ],
+  "assets": {
+    "target": "tests/fixtures/windows-smoke-v1/assets/target.png",
+    "successScene": "tests/fixtures/windows-smoke-v1/assets/scene.png",
+    "notFoundScene": "tests/fixtures/windows-smoke-v1/assets/scene-not-found.png"
+  }
+}

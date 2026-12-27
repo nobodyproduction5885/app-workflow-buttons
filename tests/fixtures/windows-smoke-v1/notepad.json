@@ -1,0 +1,122 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "windows-smoke-v1",
+  "workflow": {
+    "id": "wb-acceptance-notepad-v1",
+    "name": "[Acceptance] Notepad marker verification",
+    "description": "Acceptance-only: launches and binds one exact Notepad target, types WB-SMOKE:<execution-id>, copies it, and verifies exact clipboard equality.",
+    "variables": [
+      {
+        "id": "notepad-process-id",
+        "name": "Private launched process ID",
+        "type": "number"
+      },
+      {
+        "id": "notepad-marker",
+        "name": "Execution marker",
+        "type": "string"
+      },
+      {
+        "id": "notepad-clipboard",
+        "name": "Clipboard verification value",
+        "type": "string"
+      }
+    ],
+    "ops": [
+      {
+        "id": "notepad-launch-bind",
+        "kind": "launch_window_target",
+        "inputs": {
+          "path": { "type": "literal", "value": "notepad.exe" },
+          "match": {
+            "type": "literal",
+            "value": {
+              "processName": "notepad.exe"
+            }
+          },
+          "timeoutMs": { "type": "literal", "value": 30000 }
+        },
+        "outputs": { "processId": "notepad-process-id" },
+        "next": "notepad-startup-wait"
+      },
+      {
+        "id": "notepad-startup-wait",
+        "kind": "wait",
+        "inputs": {
+          "ms": { "type": "literal", "value": 250 }
+        },
+        "next": "notepad-format-marker"
+      },
+      {
+        "id": "notepad-format-marker",
+        "kind": "format_execution_id",
+        "inputs": {
+          "prefix": { "type": "literal", "value": "WB-SMOKE:" }
+        },
+        "outputs": { "text": "notepad-marker" },
+        "next": "notepad-type-marker"
+      },
+      {
+        "id": "notepad-type-marker",
+        "kind": "key_sequence",
+        "inputs": {
+          "sequence": { "type": "var", "varId": "notepad-marker" }
+        },
+        "next": "notepad-select-marker"
+      },
+      {
+        "id": "notepad-select-marker",
+        "kind": "key_chord",
+        "inputs": {
+          "chord": { "type": "literal", "value": "CTRL+A" }
+        },
+        "next": "notepad-copy-marker"
+      },
+      {
+        "id": "notepad-copy-marker",
+        "kind": "key_chord",
+        "inputs": {
+          "chord": { "type": "literal", "value": "CTRL+C" }
+        },
+        "next": "notepad-read-clipboard"
+      },
+      {
+        "id": "notepad-read-clipboard",
+        "kind": "clipboard_get",
+        "outputs": { "text": "notepad-clipboard" },
+        "next": "notepad-assert-clipboard"
+      },
+      {
+        "id": "notepad-assert-clipboard",
+        "kind": "assert_equal",
+        "inputs": {
+          "expected": { "type": "var", "varId": "notepad-marker" },
+          "actual": { "type": "var", "varId": "notepad-clipboard" }
+        },
+        "next": null
+      }
+    ],
+    "entryOpId": "notepad-launch-bind",
+    "layout": {
+      "notepad-launch-bind": { "x": 0, "y": 0, "layer": "native" },
+      "notepad-startup-wait": { "x": 240, "y": 0, "layer": "control" },
+      "notepad-format-marker": { "x": 480, "y": 0, "layer": "data" },
+      "notepad-type-marker": { "x": 720, "y": 0, "layer": "native" },
+      "notepad-select-marker": { "x": 960, "y": 0, "layer": "native" },
+      "notepad-copy-marker": { "x": 1200, "y": 0, "layer": "native" },
+      "notepad-read-clipboard": { "x": 1440, "y": 0, "layer": "native" },
+      "notepad-assert-clipboard": { "x": 1680, "y": 0, "layer": "control" }
+    }
+  },
+  "button": {
+    "id": "wb-acceptance-notepad-button-v1",
+    "title": "[Acceptance] Run Notepad smoke v1",
+    "description": "Acceptance-only attended Windows smoke workflow.",
+    "icon": "automation",
+    "triggers": [],
+    "context": { "type": "global" },
+    "workflow": { "id": "wb-acceptance-notepad-v1" },
+    "isEnabled": true,
+    "collectionId": "wb-acceptance-windows-smoke-v1"
+  }
+}

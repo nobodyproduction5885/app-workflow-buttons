@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "windows-smoke-v1",
+  "workflow": {
+    "id": "wb-acceptance-image-not-found-v1",
+    "name": "[Acceptance] Repository image explicit not-found",
+    "description": "Acceptance-only typed file-backed image not-found path with no click or input fallback.",
+    "variables": [],
+    "ops": [
+      {
+        "id": "image-not-found-match",
+        "kind": "find_image_in_file",
+        "inputs": {
+          "targetPath": {
+            "type": "literal",
+            "value": "tests/fixtures/windows-smoke-v1/assets/target.png"
+          },
+          "scenePath": {
+            "type": "literal",
+            "value": "tests/fixtures/windows-smoke-v1/assets/scene-not-found.png"
+          },
+          "threshold": { "type": "literal", "value": 0.99 },
+          "timeoutMs": { "type": "literal", "value": 5000 }
+        },
+        "next": null
+      }
+    ],
+    "entryOpId": "image-not-found-match",
+    "layout": {
+      "image-not-found-match": { "x": 0, "y": 0, "layer": "image" }
+    }
+  },
+  "button": {
+    "id": "wb-acceptance-image-not-found-button-v1",
+    "title": "[Acceptance] Run image not-found smoke v1",
+    "description": "Acceptance-only deterministic file-backed image not-found path.",
+    "icon": "automation",
+    "triggers": [],
+    "context": { "type": "global" },
+    "workflow": { "id": "wb-acceptance-image-not-found-v1" },
+    "isEnabled": true,
+    "collectionId": "wb-acceptance-windows-smoke-v1"
+  }
+}

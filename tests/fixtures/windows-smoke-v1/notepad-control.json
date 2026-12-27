@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "fixtureId": "windows-smoke-v1",
+  "workflow": {
+    "id": "wb-acceptance-notepad-control-v1",
+    "name": "[Acceptance] Notepad cancellation control v1",
+    "description": "Acceptance-only: binds one exact newly launched Notepad child, waits at a deterministic boundary, and terminates that owned child on cancellation, timeout, or session close.",
+    "variables": [],
+    "ops": [
+      {
+        "id": "notepad-control-launch-bind",
+        "kind": "launch_window_target",
+        "inputs": {
+          "path": { "type": "literal", "value": "notepad.exe" },
+          "match": {
+            "type": "literal",
+            "value": {
+              "processName": "notepad.exe"
+            }
+          },
+          "timeoutMs": { "type": "literal", "value": 10000 },
+          "terminateOnSessionEnd": { "type": "literal", "value": true }
+        },
+        "next": "notepad-control-wait"
+      },
+      {
+        "id": "notepad-control-wait",
+        "kind": "wait",
+        "inputs": {
+          "ms": { "type": "literal", "value": 30000 }
+        },
+        "next": "notepad-control-assert-bound-target"
+      },
+      {
+        "id": "notepad-control-assert-bound-target",
+        "kind": "assert_bound_target",
+        "next": "notepad-control-final-noop"
+      },
+      {
+        "id": "notepad-control-final-noop",
+        "kind": "noop",
+        "next": null
+      }
+    ],
+    "entryOpId": "notepad-control-launch-bind",
+    "layout": {
+      "notepad-control-launch-bind": { "x": 0, "y": 0, "layer": "native" },
+      "notepad-control-wait": { "x": 240, "y": 0, "layer": "control" },
+      "notepad-control-assert-bound-target": { "x": 480, "y": 0, "layer": "native" },
+      "notepad-control-final-noop": { "x": 720, "y": 0, "layer": "control" }
+    }
+  },
+  "button": {
+    "id": "wb-acceptance-notepad-control-button-v1",
+    "title": "[Acceptance] Run Notepad cancellation control v1",
+    "description": "Acceptance-only deterministic cancellation and timeout probe. It never types or reads the clipboard.",
+    "icon": "automation",
+    "triggers": [],
+    "context": { "type": "global" },
+    "workflow": { "id": "wb-acceptance-notepad-control-v1" },
+    "isEnabled": true,
+    "collectionId": "wb-acceptance-windows-smoke-v1"
+  }
+}

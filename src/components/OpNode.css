@@ -1,0 +1,37 @@
+.op-node {
+  cursor: move;
+}
+
+.op-node.selected {
+  filter: drop-shadow(0 0 4px rgba(0, 122, 204, 0.3));
+}
+
+.op-node.has-errors rect {
+  stroke: #d92d20;
+  stroke-width: 2;
+}
+
+.op-node text {
+  -webkit-user-select: none;
+  user-select: none;
+  pointer-events: none;
+}
+
+.op-node-label-input {
+  color: #111827;
+  border: none;
+  background: transparent;
+  font-size: 12px;
+  outline: none;
+  font-family: inherit;
+  width: 100%;
+}
+
+.connection-point {
+  cursor: crosshair;
+}
+
+.connection-point:hover {
+  r: 6;
+  fill: #007acc;
+}

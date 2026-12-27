@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "runtime": {
+    "processName": "Code.exe",
+    "processPath": "C:\\Program Files\\Microsoft VS Code\\Code.exe",
+    "windowTitle": "Issue #6 — Visual Studio Code",
+    "windowClassName": "Chrome_WidgetWin_1"
+  },
+  "cases": [
+    {
+      "name": "global",
+      "context": { "type": "global" },
+      "expected": true
+    },
+    {
+      "name": "app-process-and-path-case-insensitive",
+      "context": {
+        "type": "app",
+        "match": {
+          "processName": "CODE.EXE",
+          "processPathContains": "microsoft vs code"
+        }
+      },
+      "expected": true
+    },
+    {
+      "name": "app-path-missing",
+      "runtime": {
+        "processName": "Code.exe"
+      },
+      "context": {
+        "type": "app",
+        "match": { "processPathContains": "Microsoft" }
+      },
+      "expected": false
+    },
+    {
+      "name": "window-title-and-class",
+      "context": {
+        "type": "window",
+        "match": {
+          "processName": "code.exe",
+          "titleContains": "issue #6",
+          "classNameContains": "widgetwin"
+        }
+      },
+      "expected": true
+    },
+    {
+      "name": "window-process-mismatch",
+      "context": {
+        "type": "window",
+        "match": { "processName": "notepad.exe" }
+      },
+      "expected": false
+    },
+    {
+      "name": "empty-match-fields-are-unconstrained",
+      "context": {
+        "type": "app",
+        "match": {
+          "processName": "",
+          "processPathContains": ""
+        }
+      },
+      "expected": true
+    }
+  ]
+}

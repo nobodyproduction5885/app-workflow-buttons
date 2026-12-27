@@ -1,0 +1,19 @@
+.history-page { padding: 1.25rem; max-width: 84rem; margin: auto; }
+.history-header, .history-actions { display: flex; align-items: center; gap: .75rem; flex-wrap: wrap; }
+.history-header { justify-content: space-between; margin-bottom: 1.25rem; }
+.history-header h1 { margin: 0; }
+.history-columns { display: grid; grid-template-columns: minmax(15rem, 1fr) minmax(0, 2fr); gap: 1.5rem; }
+.history-list { list-style: none; padding: 0; display: grid; gap: .5rem; }
+.history-list button { width: 100%; text-align: left; display: grid; gap: .3rem; }
+.history-page button { padding: .65rem .8rem; border: 1px solid var(--color-border, #ccc); border-radius: .4rem; cursor: pointer; }
+.history-page button:disabled { opacity: .5; cursor: default; }
+.history-page button[aria-pressed="true"] { border-color: var(--color-primary, #2563eb); outline: 1px solid var(--color-primary, #2563eb); }
+.history-page button:focus-visible, .workflow-editor-live select:focus-visible { outline: 3px solid #2563eb; outline-offset: 3px; }
+.history-detail { min-width: 0; border: 1px solid var(--color-border, #ccc); padding: 1rem; border-radius: .5rem; }
+.history-detail dl { display: grid; grid-template-columns: 6rem minmax(0, 1fr); gap: .6rem; }
+.history-detail dd { margin: 0; }
+.history-page code, .history-page dd, .history-list span { overflow-wrap: anywhere; }
+.history-timeline { padding-left: 1.25rem; }
+.history-timeline li { margin: .6rem 0; overflow-wrap: anywhere; }
+.history-timeline time { display: block; font-size: .8rem; opacity: .8; }
+@media (max-width: 700px) { .history-columns { grid-template-columns: minmax(0, 1fr); } .history-page { padding: .75rem; } }

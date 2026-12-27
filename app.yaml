@@ -1,0 +1,16 @@
+type: app
+function: workflow-buttons
+version: 0.1.0
+status: in-progress
+language: typescript
+stack: tauri-react-sqlite
+features:
+  - workflows
+  - global-hotkeys
+  - execution
+  - widgets
+deps:
+  - react
+  - tauri
+  - sqlite
+

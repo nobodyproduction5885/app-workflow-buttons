@@ -1,0 +1,139 @@
+{
+  "schemaVersion": 1,
+  "cases": [
+    {
+      "name": "action-only-hotkey",
+      "button": {
+        "id": "button-a",
+        "title": "Action fixture",
+        "triggers": [
+          { "type": "hotkey", "hotkey": " ctrl+alt+a " },
+          { "type": "hotkey", "hotkey": "CTRL+ALT+A" }
+        ],
+        "context": { "type": "global" },
+        "actions": [
+          { "type": "keystrokes", "sequence": "hello" },
+          { "type": "delay", "ms": 5 }
+        ],
+        "isEnabled": true,
+        "createdAt": "2000-01-01T00:00:00.000Z",
+        "updatedAt": "2099-01-01T00:00:00.000Z",
+        "style": { "color": "#ff00ff" }
+      },
+      "workflow": null,
+      "expectedCanonical": "{\"actions\":[{\"sequence\":\"hello\",\"type\":\"keystrokes\"},{\"ms\":5,\"type\":\"delay\"}],\"buttonContext\":{\"type\":\"global\"},\"buttonId\":\"button-a\",\"hotkeyTriggers\":[\"CTRL+ALT+A\"],\"projectionSchemaVersion\":1,\"subjectType\":\"button-actions\"}",
+      "expectedRevisionHash": "wb1:28b9ba3dc10e9e192fe845767256d044f0b8a54924aac6daba8cbc090f4de8cc",
+      "expectedCapabilities": ["keyboard.input", "hotkey.global"]
+    },
+    {
+      "name": "workflow-precedence-context-and-layout-exclusion",
+      "button": {
+        "id": "button-workflow",
+        "title": "Dormant title",
+        "triggers": [{ "type": "hotkey", "hotkey": " ctrl+shift+w " }],
+        "context": {
+          "type": "app",
+          "match": { "processName": "demo.exe" }
+        },
+        "workflow": { "id": "workflow-a" },
+        "actions": [
+          { "type": "run_command", "command": "must-not-project.exe" }
+        ],
+        "isEnabled": true,
+        "placement": { "x": 800, "y": 600 }
+      },
+      "workflow": {
+        "id": "workflow-a",
+        "name": "Workflow fixture",
+        "variables": [
+          {
+            "id": "v1",
+            "name": "value",
+            "type": "string",
+            "initialValue": "start"
+          }
+        ],
+        "entryOpId": "op1",
+        "ops": [
+          {
+            "id": "op1",
+            "kind": "assign",
+            "inputs": {
+              "value": { "type": "literal", "value": "next" }
+            },
+            "outputs": { "value": "v1" },
+            "next": "op2",
+            "position": { "x": 10, "y": 20 }
+          },
+          {
+            "id": "op2",
+            "kind": "mouse_move",
+            "inputs": {
+              "to": {
+                "type": "literal",
+                "value": { "x": 1, "y": 2, "relative": "window" }
+              }
+            },
+            "next": null,
+            "position": { "x": 30, "y": 40 }
+          }
+        ],
+        "createdAt": "2000-01-01T00:00:00.000Z",
+        "updatedAt": "2099-01-01T00:00:00.000Z"
+      },
+      "expectedCanonical": "{\"buttonContext\":{\"match\":{\"processName\":\"demo.exe\"},\"type\":\"app\"},\"hotkeyTriggers\":[\"CTRL+SHIFT+W\"],\"projectionSchemaVersion\":1,\"subjectType\":\"workflow\",\"workflow\":{\"entryOperationId\":\"op1\",\"operations\":[{\"id\":\"op1\",\"inputs\":{\"value\":{\"type\":\"literal\",\"value\":\"next\"}},\"kind\":\"assign\",\"next\":\"op2\",\"outputs\":{\"value\":\"v1\"}},{\"id\":\"op2\",\"inputs\":{\"to\":{\"type\":\"literal\",\"value\":{\"relative\":\"window\",\"x\":1,\"y\":2}}},\"kind\":\"mouse_move\",\"next\":null}],\"variables\":[{\"id\":\"v1\",\"initialValue\":\"start\",\"name\":\"value\",\"type\":\"string\"}]},\"workflowId\":\"workflow-a\"}",
+      "expectedRevisionHash": "wb1:b9bcc76226a5189269f63c78a07394dfcdd733352dec06135451ca035e534c40",
+      "expectedCapabilities": [
+        "mouse.input",
+        "window.inspect",
+        "hotkey.global"
+      ]
+    },
+    {
+      "name": "window-context-title-class-and-runtime-hotkey-order",
+      "button": {
+        "id": "button-window",
+        "title": "Window context fixture",
+        "triggers": [{ "type": "hotkey", "hotkey": " shift + ctrl + F12 " }],
+        "context": {
+          "type": "window",
+          "match": {
+            "processName": "Code.exe",
+            "titleContains": "Issue #6",
+            "classNameContains": "Chrome_Widget"
+          }
+        },
+        "actions": [{ "type": "delay", "ms": 25 }],
+        "isEnabled": true
+      },
+      "workflow": null,
+      "expectedCanonical": "{\"actions\":[{\"ms\":25,\"type\":\"delay\"}],\"buttonContext\":{\"match\":{\"classNameContains\":\"Chrome_Widget\",\"processName\":\"Code.exe\",\"titleContains\":\"Issue #6\"},\"type\":\"window\"},\"buttonId\":\"button-window\",\"hotkeyTriggers\":[\"SHIFT + CTRL + F12\"],\"projectionSchemaVersion\":1,\"subjectType\":\"button-actions\"}",
+      "expectedRevisionHash": "wb1:77fc5adb571513d69998c3e1defc95e7d25c9c8f443e21d728afc765d55155b3",
+      "expectedCapabilities": ["window.inspect", "hotkey.global"]
+    },
+    {
+      "name": "app-process-path-context",
+      "button": {
+        "id": "button-app-path",
+        "title": "App path fixture",
+        "triggers": [{ "type": "hotkey", "hotkey": " win + alt + F23 " }],
+        "context": {
+          "type": "app",
+          "match": { "processPathContains": "Microsoft VS Code" }
+        },
+        "actions": [
+          { "type": "clipboard_get", "variableName": "clipboard" }
+        ],
+        "isEnabled": true
+      },
+      "workflow": null,
+      "expectedCanonical": "{\"actions\":[{\"type\":\"clipboard_get\",\"variableName\":\"clipboard\"}],\"buttonContext\":{\"match\":{\"processPathContains\":\"Microsoft VS Code\"},\"type\":\"app\"},\"buttonId\":\"button-app-path\",\"hotkeyTriggers\":[\"WIN + ALT + F23\"],\"projectionSchemaVersion\":1,\"subjectType\":\"button-actions\"}",
+      "expectedRevisionHash": "wb1:c2a775d7c4e19c7fae24053a56ec6171f0962a0c4b7297621bf3bbb2980b9fb8",
+      "expectedCapabilities": [
+        "clipboard.read",
+        "window.inspect",
+        "hotkey.global"
+      ]
+    }
+  ]
+}
