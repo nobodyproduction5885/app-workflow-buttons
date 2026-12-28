@@ -35,8 +35,8 @@ const WorkflowOpSchema = z.object({
   id: z.string().min(1),
   kind: z.string().min(1),
   label: z.string().optional(),
-  inputs: z.record(ValueRefSchema).optional(),
-  outputs: z.record(z.string().min(1)).optional(),
+  inputs: z.record(z.string(), ValueRefSchema).optional(),
+  outputs: z.record(z.string(), z.string().min(1)).optional(),
   next: z.string().nullable().optional(),
   nextTrue: z.string().nullable().optional(),
   nextFalse: z.string().nullable().optional(),
@@ -54,6 +54,7 @@ export const WorkflowSchema = z
     entryOpId: z.string().min(1),
     layout: z
       .record(
+        z.string(),
         z.object({
           x: z.number(),
           y: z.number(),
