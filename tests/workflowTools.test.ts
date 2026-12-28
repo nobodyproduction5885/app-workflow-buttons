@@ -64,20 +64,22 @@ vi.mock("../src/lib/nw-bridge.js", () => ({
 }));
 
 vi.mock("../src/lib/storage/core-db-store.js", () => ({
-    CoreDbButtonStore: vi.fn().mockImplementation(() => ({
-        getCollections: vi.fn(async () => [
-            {
-                id: "default",
-                name: "Default",
-                description: undefined,
-                isSystem: false,
-                workflows: [],
-                buttons: [
-                    { id: "b1", title: "Test Button", icon: "default" },
-                ],
-            },
-        ]),
-    })),
+    CoreDbButtonStore: vi.fn(function () {
+        return {
+            getCollections: vi.fn(async () => [
+                {
+                    id: "default",
+                    name: "Default",
+                    description: undefined,
+                    isSystem: false,
+                    workflows: [],
+                    buttons: [
+                        { id: "b1", title: "Test Button", icon: "default" },
+                    ],
+                },
+            ]),
+        };
+    }),
 }));
 
 vi.mock("../src/lib/job-monitor-bridge.js", () => ({
