@@ -13,12 +13,12 @@ export const WorkflowButtonsConfigSchema = z.object({
       maxSteps: z.number().int().positive().default(500),
       cancelPollMs: z.number().int().positive().default(100),
     })
-    .default({}),
+    .prefault({}),
   features: z
     .object({
       pythonImageHelper: z.boolean().default(false),
     })
-    .default({}),
+    .prefault({}),
 });
 
 export type WorkflowButtonsConfig = {
