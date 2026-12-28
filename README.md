@@ -1,29 +1,37 @@
 # Workflow Buttons
 
-Build and approve desktop automation sequences launched from buttons.
+**Developer tool** · Source under review
 
-## Source overview
+Build and approve button-driven desktop automation sequences.
 
-The workspace includes `src/`, `src-tauri/`, `tests/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `package.json`, `src-tauri/Cargo.toml` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`src/lib/engine/engine.ts`](src/lib/engine/engine.ts).
 
-## Local data
+Start with a workflow that changes no user files. Review each action and cancel once before approving. The execution engine rejects step mode. Collections and packs remain planned.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
-## Local packages
+Review each action before approval. Step execution is unavailable. Collections and packs are listed as future work.
 
-Run node scripts/verify-vendor.mjs before installing. The included packages use local file dependencies. No organization registry token is required for them. Use the declared package manager for other dependencies.
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
+## Check the source
 
-## Source checks
+Use Node 24.18 or a compatible later 24.x release and `pnpm@11.22.0`. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
 
-- Install dependencies with npm install --ignore-scripts and run npm run build.
-- Check Rust with cargo check --locked --manifest-path src-tauri/Cargo.toml after preparing any desktop resources. This does not produce an installer.
+```sh
+node scripts/verify-vendor.mjs
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm run build
+```
+
+Verify local packages before installation. Review native build requirements separately before enabling automation.
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
