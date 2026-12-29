@@ -13,3 +13,7 @@ Reports about the current default branch are useful for this source edition. No 
 Review each action before approval. Step execution is unavailable. Collections and packs are listed as future work.
 
 Use an isolated copy for evaluation. Inspect installation scripts and dependencies before enabling them. Keep local listeners on loopback unless you have reviewed authentication and network access. Protect backups independently from the checkout.
+
+## Native desktop checks
+
+On Linux, verify the [native dependency tree](src-tauri/Cargo.lock) for the intended display server before packaging. Keep screen capture off during frontend tests. For native checks, use a disposable window with synthetic content and verify the selected target before granting access.
