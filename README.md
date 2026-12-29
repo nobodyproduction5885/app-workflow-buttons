@@ -20,7 +20,7 @@ Use fictional inputs in a separate workspace. Keep credentials, personal data, e
 
 ## Check the source
 
-Use Node 24.18 or a compatible later 24.x release and `pnpm@11.22.0`. See [package scripts](package.json) for the available checks. Start in a clean checkout at the repository root.
+Use Node 24.18 or a compatible later 24.x release and `pnpm@11.22.0`. See [package scripts](package.json) for the full command list. Start in a clean checkout at the repository root.
 
 ```sh
 node scripts/verify-vendor.mjs
@@ -29,6 +29,8 @@ pnpm run build
 ```
 
 Verify local packages before installation. Review native build requirements separately before enabling automation.
+
+Check workflow rules with `pnpm exec vitest run tests/workflowSchema.test.ts tests/cliAndSchemas.test.ts` after installation. Use a synthetic workflow and leave desktop automation off. The [native dependency notes](SECURITY.md) describe additional checks for Linux.
 
 These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
