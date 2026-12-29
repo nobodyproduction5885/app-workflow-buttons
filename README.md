@@ -1,16 +1,22 @@
 # Workflow Buttons
 
-**Developer tool** · Source under review
+Inspect a desktop workflow before it runs. The editor shows the planned operations and the capabilities they require, so you can check a draft without giving it control of your desktop.
 
-Build and approve button-driven desktop automation sequences.
+**Nobody Production** · Travis William Jones · Developer tool under review
 
-[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · [License](LICENSE)
 
-## Try a small example
+![Workflow editor simulating an assignment and a log entry with no required capabilities](docs/portfolio/preview.png)
 
-Start with [`src/lib/engine/engine.ts`](src/lib/engine/engine.ts).
+*The browser preview simulates the starter workflow. It leaves files, native sessions and execution history untouched.*
 
-Start with a workflow that changes no user files. Review each action and cancel once before approving. The execution engine rejects step mode. Collections and packs remain planned.
+## Inspect a workflow without running it
+
+1. After setup, run `pnpm dev` and open **Workflows** in the local preview. Give the starter draft a name.
+2. Select **Validate**, then **Simulate**. Check that the plan lists `assign` followed by `log`.
+3. Read **Required capabilities**. The starter draft needs none. Leave **Run live** off.
+
+Compare the [workflow schema](src/lib/core/workflow-schema.ts) with the [execution engine](src/lib/engine/engine.ts). The simulation describes intended operations. It cannot confirm that a desktop window or file exists.
 
 ## Scope and data
 
