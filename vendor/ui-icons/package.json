@@ -1,6 +1,6 @@
 {
   "name": "@nobodyworld/ui-icons",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Accessible, tree-shakeable SVG icon components for Nobodyworld React applications.",
   "type": "module",
   "sideEffects": false,

@@ -2,11 +2,11 @@ import {readFile, lstat} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const expected=[
   [
-    "b2059bead9e09c445084956f235147b9f7502296619636d4f70955652d67a5c0",
+    "ce63954af4189aa424bd378e14d27770257abe930af8c30578a1b945ee7ed125",
     "vendor/ui-react/package.json"
   ],
   [
-    "1915cd889d305b7ae65ad37f1789630566360d6d8e5ef3cf73e10468d9c7cf3a",
+    "73d2de57f187e8208e28a1671595fe88738223c40f5ef453f6e4117a6c8637f6",
     "vendor/ui-react/LICENSE"
   ],
   [
@@ -50,11 +50,11 @@ const expected=[
     "vendor/ui-react/dist/navigation.js"
   ],
   [
-    "16d6de060f20399adb9d54b70e368afd52d1639432234154de76ba727a637df5",
+    "0a7c16846916c4b1d7a2704702626b3735bc5903b700636cf334ee460bbf262b",
     "vendor/ui-react/dist/overlays.d.ts"
   ],
   [
-    "807b9e5cb10a37dc4468e07ca7c8203ab2086d5a398bef6cd0625c9c85793dd2",
+    "9cd30648e6d310997c65a9d5608e6a8fa61a4594c7e1f22c80b340d773218024",
     "vendor/ui-react/dist/overlays.js"
   ],
   [
@@ -66,7 +66,7 @@ const expected=[
     "vendor/ui-react/dist/shell.js"
   ],
   [
-    "a513001b19b6100d770c266ad09ec8bca3803a4c68ac9620c6d4d51b4bb9fc44",
+    "56bc01fd3f69596f893fbacc88effa5710e0c5f9f6d111ce17524e43ed41da75",
     "vendor/ui-react/dist/styles.css"
   ],
   [
@@ -86,11 +86,11 @@ const expected=[
     "vendor/ui-react/dist/utils.js"
   ],
   [
-    "3ecc9e2413dd35e0f0520372b0f02ee54fc5e9a064396c936d02ce9de99e46fb",
+    "7c270a230eb637da64a12f61d3a549e5a6110d183db538e1ee14c0ac4094f991",
     "vendor/ui-tokens/package.json"
   ],
   [
-    "1915cd889d305b7ae65ad37f1789630566360d6d8e5ef3cf73e10468d9c7cf3a",
+    "73d2de57f187e8208e28a1671595fe88738223c40f5ef453f6e4117a6c8637f6",
     "vendor/ui-tokens/LICENSE"
   ],
   [
@@ -98,23 +98,23 @@ const expected=[
     "vendor/ui-tokens/dist/index.d.ts"
   ],
   [
-    "08bad40cc24fb73d59614c27f922de59afe395e10c2e03d23b97d451ef3cbd12",
+    "c6b556310317d2cb6e5629725392582bf428641c69526daa8e8bae5193ee50fc",
     "vendor/ui-tokens/dist/index.js"
   ],
   [
-    "d2e427da2daa0b5f733f0ed5d4c4a9d2f4899ca736491d5bf555710a412a78b4",
+    "5f37fcb8d0d3bccdb31792f60700f4c9f892a48cc64cf677dbe3e5dcb65af2ee",
     "vendor/ui-tokens/dist/tokens.css"
   ],
   [
-    "c37cc3b9115b9837051a7f7517370a78eafd16389ab722af7b6b634e2b1f338b",
+    "c8f22a33632736d04961a4bf501fadb51717a0f239c7fe863f7575b8f1a7eefc",
     "vendor/ui-tokens/dist/tokens.json"
   ],
   [
-    "cee1c37a111b1aa4192fadc9a1f20d26e08318d5dc15f2a41b59369fd020fde0",
+    "d8b2742f2e87e2c4ba1e7403bc07120b926a182f90ce4ef87d9108ed9c325138",
     "vendor/ui-icons/package.json"
   ],
   [
-    "1915cd889d305b7ae65ad37f1789630566360d6d8e5ef3cf73e10468d9c7cf3a",
+    "73d2de57f187e8208e28a1671595fe88738223c40f5ef453f6e4117a6c8637f6",
     "vendor/ui-icons/LICENSE"
   ],
   [
