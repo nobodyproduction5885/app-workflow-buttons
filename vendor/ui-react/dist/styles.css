@@ -145,7 +145,7 @@
 .nw-state--error .nw-state__icon, .nw-state--error .nw-state__title { color: var(--nw-color-status-error); }
 .nw-state--offline .nw-state__icon { color: var(--nw-color-status-warning); }
 
-.nw-dialog-layer { position: fixed; inset: 0; z-index: var(--nw-z-overlay); display: grid; place-items: center; padding: var(--nw-space-4); }
+.nw-dialog-layer { position: fixed; inset: 0; z-index: var(--nw-z-overlay); display: grid; place-items: center; padding: var(--nw-space-4); font-family: var(--nw-type-font-sans); }
 .nw-dialog__backdrop { position: absolute; inset: 0; border: 0; background: var(--nw-color-scrim); cursor: default; }
 .nw-dialog { position: relative; z-index: 1; width: min(100%, 36rem); max-height: min(90vh, 52rem); display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--nw-color-border-default); border-radius: var(--nw-radius-xl); background: var(--nw-color-surface-overlay); color: var(--nw-color-text-primary); box-shadow: var(--nw-shadow-lg); }
 .nw-dialog--sm { width: min(100%, 28rem); }
@@ -169,7 +169,7 @@
 .nw-tooltip--left { right: calc(100% + var(--nw-space-2)); top: 50%; transform: translateY(-50%); }
 .nw-tooltip--right { left: calc(100% + var(--nw-space-2)); top: 50%; transform: translateY(-50%); }
 
-.nw-toast-viewport { position: fixed; z-index: var(--nw-z-toast); right: var(--nw-space-4); bottom: var(--nw-space-4); width: min(calc(100vw - 2rem), 24rem); display: grid; gap: var(--nw-space-3); pointer-events: none; }
+.nw-toast-viewport { position: fixed; z-index: var(--nw-z-toast); right: var(--nw-space-4); bottom: var(--nw-space-4); width: min(calc(100vw - 2rem), 24rem); display: grid; gap: var(--nw-space-3); pointer-events: none; font-family: var(--nw-type-font-sans); }
 .nw-toast { display: flex; gap: var(--nw-space-3); align-items: flex-start; padding: var(--nw-space-4); border: 1px solid var(--nw-color-border-default); border-left: 4px solid var(--nw-color-status-info); border-radius: var(--nw-radius-lg); background: var(--nw-color-surface-overlay); color: var(--nw-color-text-primary); box-shadow: var(--nw-shadow-lg); pointer-events: auto; }
 .nw-toast--success { border-left-color: var(--nw-color-status-success); }
 .nw-toast--warning { border-left-color: var(--nw-color-status-warning); }

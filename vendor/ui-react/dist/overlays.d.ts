@@ -20,8 +20,10 @@ export interface ConfirmationDialogProps extends Omit<DialogProps, "children" | 
     readonly cancelLabel?: string;
     readonly danger?: boolean;
     readonly onConfirm: () => void | Promise<void>;
+    readonly onConfirmError?: (error: unknown) => void;
+    readonly allowDismissWhilePending?: boolean;
 }
-export declare function ConfirmationDialog({ body, confirmLabel, cancelLabel, danger, onConfirm, onOpenChange, ...props }: ConfirmationDialogProps): import("react").JSX.Element;
+export declare function ConfirmationDialog({ body, confirmLabel, cancelLabel, danger, onConfirm, onConfirmError, allowDismissWhilePending, onOpenChange, open, ...props }: ConfirmationDialogProps): import("react").JSX.Element;
 export interface DrawerProps extends Omit<DialogProps, "size"> {
     readonly side?: "left" | "right";
     readonly width?: "sm" | "md" | "lg";

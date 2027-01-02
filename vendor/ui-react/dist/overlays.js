@@ -5,21 +5,42 @@ import { CloseIcon } from "@nobodyworld/ui-icons/CloseIcon";
 import { Button, IconButton } from "./forms.js";
 import { cx } from "./utils.js";
 const focusableSelector = ["button:not([disabled])", "a[href]", "input:not([disabled])", "select:not([disabled])", "textarea:not([disabled])", "[tabindex]:not([tabindex='-1'])"].join(",");
+function reportUnhandledConfirmError(error) {
+    queueMicrotask(() => {
+        const reportError = globalThis.reportError;
+        if (typeof reportError === "function") {
+            reportError(error);
+            return;
+        }
+        throw error;
+    });
+}
 export function Dialog({ open, onOpenChange, title, description, children, footer, size = "md", closeLabel = "Close dialog", closeOnBackdrop = true, closeOnEscape = true, initialFocusRef, className, }) {
     const titleId = useId();
     const descriptionId = useId();
     const contentRef = useRef(null);
+    const onOpenChangeRef = useRef(onOpenChange);
+    const closeOnEscapeRef = useRef(closeOnEscape);
+    const initialFocusRefRef = useRef(initialFocusRef);
+    onOpenChangeRef.current = onOpenChange;
+    closeOnEscapeRef.current = closeOnEscape;
+    initialFocusRefRef.current = initialFocusRef;
+    const requestClose = () => onOpenChangeRef.current(false);
     useEffect(() => {
         if (!open || typeof document === "undefined")
             return undefined;
+        let active = true;
         const previouslyFocused = document.activeElement instanceof HTMLElement ? document.activeElement : null;
         const content = contentRef.current;
-        const initial = initialFocusRef?.current ?? content?.querySelector(focusableSelector) ?? content;
-        queueMicrotask(() => initial?.focus());
+        const initial = initialFocusRefRef.current?.current ?? content?.querySelector(focusableSelector) ?? content;
+        queueMicrotask(() => {
+            if (active)
+                initial?.focus();
+        });
         const handleKeyDown = (event) => {
-            if (event.key === "Escape" && closeOnEscape) {
+            if (event.key === "Escape" && closeOnEscapeRef.current) {
                 event.preventDefault();
-                onOpenChange(false);
+                onOpenChangeRef.current(false);
                 return;
             }
             if (event.key !== "Tab" || !content)
@@ -45,29 +66,83 @@ export function Dialog({ open, onOpenChange, title, description, children, foote
         const originalOverflow = document.body.style.overflow;
         document.body.style.overflow = "hidden";
         return () => {
+            active = false;
             document.removeEventListener("keydown", handleKeyDown);
             document.body.style.overflow = originalOverflow;
-            queueMicrotask(() => previouslyFocused?.focus());
+            queueMicrotask(() => {
+                if (previouslyFocused?.isConnected)
+                    previouslyFocused.focus();
+            });
         };
-    }, [closeOnEscape, initialFocusRef, onOpenChange, open]);
+    }, [open]);
     if (!open || typeof document === "undefined")
         return null;
     return createPortal(_jsxs("div", { className: "nw-dialog-layer", role: "presentation", children: [_jsx("div", { className: "nw-dialog__backdrop", "aria-hidden": "true", onMouseDown: () => { if (closeOnBackdrop)
-                    onOpenChange(false); } }), _jsxs("div", { ref: contentRef, role: "dialog", "aria-modal": "true", "aria-labelledby": titleId, "aria-describedby": description ? descriptionId : undefined, tabIndex: -1, className: cx("nw-dialog", `nw-dialog--${size}`, className), children: [_jsxs("header", { className: "nw-dialog__header", children: [_jsxs("div", { children: [_jsx("h2", { id: titleId, children: title }), description ? _jsx("p", { id: descriptionId, children: description }) : null] }), _jsx(IconButton, { variant: "ghost", size: "sm", label: closeLabel, icon: _jsx(CloseIcon, {}), onClick: () => onOpenChange(false) })] }), _jsx("div", { className: "nw-dialog__body", children: children }), footer ? _jsx("footer", { className: "nw-dialog__footer", children: footer }) : null] })] }), document.body);
+                    requestClose(); } }), _jsxs("div", { ref: contentRef, role: "dialog", "aria-modal": "true", "aria-labelledby": titleId, "aria-describedby": description ? descriptionId : undefined, tabIndex: -1, className: cx("nw-dialog", `nw-dialog--${size}`, className), children: [_jsxs("header", { className: "nw-dialog__header", children: [_jsxs("div", { children: [_jsx("h2", { id: titleId, children: title }), description ? _jsx("p", { id: descriptionId, children: description }) : null] }), _jsx(IconButton, { variant: "ghost", size: "sm", label: closeLabel, icon: _jsx(CloseIcon, {}), onClick: requestClose })] }), _jsx("div", { className: "nw-dialog__body", children: children }), footer ? _jsx("footer", { className: "nw-dialog__footer", children: footer }) : null] })] }), document.body);
 }
-export function ConfirmationDialog({ body, confirmLabel = "Confirm", cancelLabel = "Cancel", danger = false, onConfirm, onOpenChange, ...props }) {
+export function ConfirmationDialog({ body, confirmLabel = "Confirm", cancelLabel = "Cancel", danger = false, onConfirm, onConfirmError, allowDismissWhilePending = false, onOpenChange, open, ...props }) {
     const [working, setWorking] = useState(false);
+    const mountedRef = useRef(true);
+    const inFlightRef = useRef(null);
+    const onConfirmRef = useRef(onConfirm);
+    const onConfirmErrorRef = useRef(onConfirmError);
+    const onOpenChangeRef = useRef(onOpenChange);
+    const allowDismissWhilePendingRef = useRef(allowDismissWhilePending);
+    const openRef = useRef(open);
+    const openLifecycleRef = useRef({ open, generation: 0 });
+    onConfirmRef.current = onConfirm;
+    onConfirmErrorRef.current = onConfirmError;
+    onOpenChangeRef.current = onOpenChange;
+    allowDismissWhilePendingRef.current = allowDismissWhilePending;
+    openRef.current = open;
+    if (openLifecycleRef.current.open !== open) {
+        openLifecycleRef.current = {
+            open,
+            generation: open ? openLifecycleRef.current.generation + 1 : openLifecycleRef.current.generation,
+        };
+    }
+    useEffect(() => {
+        mountedRef.current = true;
+        return () => {
+            mountedRef.current = false;
+        };
+    }, []);
+    const requestOpenChange = (nextOpen) => {
+        if (!nextOpen && inFlightRef.current && !allowDismissWhilePendingRef.current)
+            return;
+        onOpenChangeRef.current(nextOpen);
+    };
     const confirm = async () => {
+        if (inFlightRef.current)
+            return;
+        const operation = {};
+        const generation = openLifecycleRef.current.generation;
+        inFlightRef.current = operation;
         setWorking(true);
         try {
-            await onConfirm();
-            onOpenChange(false);
+            await onConfirmRef.current();
+            if (mountedRef.current
+                && inFlightRef.current === operation
+                && openRef.current
+                && openLifecycleRef.current.generation === generation) {
+                onOpenChangeRef.current(false);
+            }
+        }
+        catch (error) {
+            const handler = onConfirmErrorRef.current;
+            if (handler)
+                handler(error);
+            else
+                reportUnhandledConfirmError(error);
         }
         finally {
-            setWorking(false);
+            if (inFlightRef.current === operation)
+                inFlightRef.current = null;
+            if (mountedRef.current)
+                setWorking(false);
         }
     };
-    return (_jsx(Dialog, { ...props, onOpenChange: onOpenChange, footer: _jsxs(_Fragment, { children: [_jsx(Button, { variant: "secondary", onClick: () => onOpenChange(false), disabled: working, children: cancelLabel }), _jsx(Button, { variant: danger ? "danger" : "primary", loading: working, onClick: () => void confirm(), children: confirmLabel })] }), children: body }));
+    return (_jsx(Dialog, { ...props, open: open, onOpenChange: requestOpenChange, footer: _jsxs(_Fragment, { children: [_jsx(Button, { variant: "secondary", onClick: () => requestOpenChange(false), disabled: working && !allowDismissWhilePending, children: cancelLabel }), _jsx(Button, { variant: danger ? "danger" : "primary", loading: working, onClick: () => void confirm(), children: confirmLabel })] }), children: body }));
 }
 export function Drawer({ side = "right", width = "md", className, ...props }) {
     return _jsx(Dialog, { ...props, className: cx("nw-drawer", `nw-drawer--${side}`, `nw-drawer--${width}`, className) });
